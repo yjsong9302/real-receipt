@@ -369,7 +369,7 @@ button {
   align-items: center;
   min-height: 46px;
   margin-top: 16px;
-  padding-right: 118px;
+  padding-right: 126px;
 }
 
 .receipt__bottom.no-stamp {
@@ -390,7 +390,7 @@ button {
   right: 0;
   top: 50%;
   transform: translateY(-50%) rotate(-9deg);
-  max-width: 116px;
+  max-width: 124px;
   padding: 5px 10px;
   border: 2px solid var(--accent);
   border-radius: 8px;
@@ -1069,12 +1069,13 @@ button {
   }
 
   .receipt__bottom {
-    padding-right: 106px;
+    padding-right: 112px;
   }
 
   .receipt__stamp {
-    max-width: 104px;
-    font-size: 12px;
+    max-width: 110px;
+    padding: 4px 7px;
+    font-size: 11px;
   }
 
   .edit-item {
