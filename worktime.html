@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>💸 이거 사려면 몇 시간 일해야 해? 환산기 — 현실영수증</title>
+  <meta name="description" content="사고 싶은 물건의 가격을 넣으면 회사에서 며칠 일해야 하는지 바로 알려 주는 시간 환산기. 시급·월 실수령액 모드, 국밥·아메리카노·최저시급 알바 비교, 9:16 짤 카드 PNG 저장, 영수증 담기까지 무료.">
+  <meta name="theme-color" content="#f7f1e3">
+  <meta property="og:title" content="💸 이거 사려면 몇 시간 일해야 해? 환산기 — 현실영수증">
+  <meta property="og:description" content="에어팟 30만 원 = 회사에서 3일 5시간 4분. 가격만 넣으면 바로 계산돼요. 무료 · 가입 없음.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./assets/style.css">
+  <!-- AdSense 승인 후 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX 를 본인 게시자 ID로 바꾸세요.
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  -->
+</head>
+<body class="has-mobile-bar">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html" aria-label="현실영수증 홈">
+        <span class="brand-mark" aria-hidden="true">🧾</span>
+        <span class="brand-text"><strong>현실영수증</strong><small>돈과 시간을 솔직하게 계산하는 초간단 도구</small></span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="./receipt.html">영수증</a>
+        <a href="./worktime.html" class="is-active" aria-current="page">시간 환산기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="tool-hero wrap">
+      <h1>💸 이거 사려면 몇 시간 일해야 해?</h1>
+      <p>사고 싶은 것의 가격을 넣으면, 회사에서 얼마나 버텨야 하는지 0.1초 만에 알려 드려요. 시급이든 월 실수령액이든 내 상황에 맞게 계산해 보세요.</p>
+      <div class="tool-badges">
+        <span>무료 · 가입 없음</span>
+        <span>실시간 계산</span>
+        <span>9:16 짤 PNG 저장</span>
+        <span>2026 최저시급 10,320원</span>
+      </div>
+      <p class="breadcrumb"><a href="./index.html">홈</a> › 이거 사려면 몇 시간 일해야 해? 환산기</p>
+    </section>
+
+    <section class="wrap" aria-label="시간 환산기">
+      <div class="tool-grid">
+        <!-- 입력 폼 -->
+        <div class="tool-form panel">
+          <form id="worktimeForm" novalidate autocomplete="off">
+            <div class="form-block">
+              <h2 class="form-block__title"><span class="num">1</span>무엇을 사고 싶나요?</h2>
+              <div class="field">
+                <label for="itemName">물건 이름 <span style="font-weight:600;color:var(--muted)">(선택)</span></label>
+                <input class="input" id="itemName" type="text" maxlength="20" placeholder="예: 에어팟, 치킨, 해외여행" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="price">가격 (원)</label>
+                <div class="input-with-unit">
+                  <input class="input" id="price" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="priceHint">
+                  <span class="unit">원</span>
+                </div>
+                <p class="hint" id="priceHint">가격을 직접 입력하거나, 아래 인기 품목을 눌러 빠르게 채워 보세요.</p>
+                <div class="chips" role="group" aria-label="인기 품목 빠른 선택">
+                  <button type="button" class="chip chip--price" data-price="20000" data-name="치킨">🍗 치킨 2만</button>
+                  <button type="button" class="chip chip--price" data-price="300000" data-name="에어팟">🎧 에어팟 30만</button>
+                  <button type="button" class="chip chip--price" data-price="900000" data-name="아이패드">📱 아이패드 90만</button>
+                  <button type="button" class="chip chip--price" data-price="1500000" data-name="해외여행">✈️ 해외여행 150만</button>
+                  <button type="button" class="chip chip--price" data-price="3000000" data-name="명품백">👜 명품백 300만</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <h2 class="form-block__title"><span class="num">2</span>내 소득 기준</h2>
+              <div class="seg" role="group" aria-label="소득 입력 방식">
+                <button type="button" data-mode="hourly" aria-pressed="true">시급으로 계산</button>
+                <button type="button" data-mode="salary" aria-pressed="false">월 실수령액으로</button>
+              </div>
+
+              <div class="field" style="margin-top:12px" id="hourlyField">
+                <label for="hourly">시급 (원)</label>
+                <div class="input-with-unit">
+                  <input class="input" id="hourly" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+                  <span class="unit">원</span>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip chip--minwage" id="minWageBtn">2026 최저시급 10,320원 넣기</button>
+                </div>
+                <p class="hint">세전·세후 상관없이 평소 받는 시급을 넣으면 돼요. 알바 시급도 OK!</p>
+              </div>
+
+              <div class="field" style="margin-top:12px" id="salaryField" hidden>
+                <label for="salary">월 실수령액 (원)</label>
+                <div class="input-with-unit">
+                  <input class="input" id="salary" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+                  <span class="unit">원</span>
+                </div>
+                <p class="hint">통장에 찍히는 월 실수령액을 넣으면 월 근무시간으로 나눠 환산 시급을 계산해요.</p>
+              </div>
+
+              <div class="field" style="margin-top:12px">
+                <label for="monthlyHours">월 근무시간</label>
+                <div class="input-with-unit">
+                  <input class="input" id="monthlyHours" type="text" inputmode="numeric" autocomplete="off" placeholder="209">
+                  <span class="unit">시간</span>
+                </div>
+                <p class="hint">주 40시간 근무 기준 <strong>209시간</strong>(주휴 포함). 알바·단축 근무라면 실제 월 근무시간으로 바꿔 보세요.</p>
+              </div>
+
+              <div class="rate-hint" id="rateHint" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+
+        <!-- 실시간 결과 카드 -->
+        <div class="tool-preview">
+          <div class="preview-sticky">
+            <div class="preview-head">
+              <h2>실시간 결과 짤 카드</h2>
+              <span>9:16 · 1,080 × 1,920 PNG</span>
+            </div>
+            <div class="worktime-stage">
+              <canvas id="worktimeCanvas" role="img" aria-label="이거 사려면 몇 시간 일해야 해? 실시간 결과 카드 이미지"></canvas>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn-primary btn-block" data-action="save-png">🖼️ 짤 이미지 PNG 저장</button>
+              <div class="actions-row">
+                <button type="button" class="btn btn-dark" data-action="copy-text">📋 결과 텍스트 복사</button>
+              </div>
+              <button type="button" class="btn btn-yellow btn-block" data-action="add-receipt">🧾 2026 영수증에 이 항목 추가하기</button>
+            </div>
+            <p class="preview-note">저장한 이미지는 인스타 스토리·카톡 공유에 딱 맞는 9:16 비율이에요. 입력값은 이 브라우저에만 저장돼요.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 광고 자리: AdSense 승인 후 활성화 -->
+      <div class="ad-slot" data-placement="worktime-below" data-enabled="false" data-client="" data-ad-slot="" hidden aria-hidden="true">광고 영역</div>
+    </section>
+
+    <!-- 공식 설명 + 예시 -->
+    <section class="section wrap" id="formula">
+      <h2 class="section-title">계산 공식은 생각보다 단순해요</h2>
+      <p class="section-sub">어떤 숫자가 어떻게 나온 건지 궁금할 때 펼쳐 보세요. 숨은 수수료 같은 건 없어요.</p>
+      <article class="prose">
+        <h2>1. 핵심 공식</h2>
+        <div class="formula-box">
+          <p><span class="formula">회사에서 버텨야 할 시간 = 가격 ÷ 환산 시급</span></p>
+          <p><span class="formula">시급 모드의 환산 시급 = 내 시급</span></p>
+          <p><span class="formula">월 실수령액 모드의 환산 시급 = 월 실수령액 ÷ 월 근무시간</span></p>
+          <p><span class="formula">회사에서 버텨야 할 일수 = 총 근무 시간 ÷ 하루 8시간 (8시간 = 480분)</span></p>
+        </div>
+        <p>예를 들어 시급 10,320원인데 300,000원짜리를 사고 싶다면, <strong>300,000 ÷ 10,320 ≈ 29.07시간</strong>이에요. 이를 하루 8시간 근무일로 나누면 <strong>3일 5시간 4분</strong>이 됩니다. "회사에서 3일 5시간 4분 버텨야 해요"라는 결과가 바로 이 계산이에요.</p>
+
+        <h2>2. 월 209시간은 어떻게 나온 숫자인가요?</h2>
+        <p>주 5일, 하루 8시간 근무하면 한 주에 40시간을 일하고, 여기에 유급 주휴일 8시간을 더해 <strong>주 48시간</strong>을 기준으로 삼아요. 한 달 평균 주 수는 365일 ÷ 7일 ÷ 12개월 ≈ 4.345주이므로,</p>
+        <div class="formula-box">
+          <p><span class="formula">(주 40시간 + 주휴 8시간) × 365일 ÷ 7일 ÷ 12개월 ≈ 209시간</span></p>
+        </div>
+        <p>이 209시간이 최저임금 월급을 계산할 때 쓰는 표준 근무시간이에요. 그래서 2026년 최저시급 10,320원을 월급으로 환산하면 <strong>10,320원 × 209시간 = 2,156,880원</strong>이 됩니다. 알바나 단축 근무자는 실제 월 근무시간으로 바꿔 넣으면 더 정확해요.</p>
+
+        <h2>3. 현실 체감 비교 숫자는 이렇게 계산해요</h2>
+        <ul>
+          <li><strong>국밥 N그릇</strong> — 가격 ÷ 10,000원</li>
+          <li><strong>아메리카노 N잔</strong> — 가격 ÷ 4,500원</li>
+          <li><strong>최저시급 알바 N시간</strong> — 가격 ÷ 2026년 최저시급 10,320원</li>
+          <li><strong>내 월급의 N%</strong> — 가격 ÷ 월 환산 급여(시급 모드: 시급 × 월 근무시간, 월 실수령액 모드: 월 실수령액) × 100</li>
+        </ul>
+        <p>국밥·아메리카노 가격과 최저시급은 계산을 쉽게 비교하기 위한 <strong>기준값</strong>이에요. 실제 가격은 가게·지역마다 다를 수 있어요.</p>
+
+        <h2>4. 한 줄 평(판정 배지) 기준</h2>
+        <p>총 근무 시간(하루 8시간 기준)에 따라 7단계로 재미있게 나눠요.</p>
+        <ul>
+          <li><strong>2시간 이하</strong> — 😎 눈 감고 결제해도 OK</li>
+          <li><strong>8시간 이하</strong> — 🤔 한 번만 더 고민해 봐요</li>
+          <li><strong>3일(24시간) 이하</strong> — 🧐 하루만 고민해 보세요</li>
+          <li><strong>10일(80시간) 이하</strong> — 🍚 잠깐! 이틀 굶고 생각하기</li>
+          <li><strong>25일(200시간) 이하</strong> — 😭 통장이 울고 있어요</li>
+          <li><strong>62.5일(500시간) 이하</strong> — 💀 한 달 치 삶이 사라집니다</li>
+          <li><strong>그 이상</strong> — 🌙 이건 그냥 꿈으로 남기세요</li>
+        </ul>
+
+        <h2>5. 실제 계산 예시: 에어팟 300,000원</h2>
+        <div class="example-box">
+          <p><strong>조건:</strong> 에어팟 300,000원 · 시급 10,320원(2026 최저시급) · 하루 8시간 · 월 209시간</p>
+          <p><strong>결과:</strong> 300,000 ÷ 10,320 ≈ 29.07시간 → 1,744분 → <strong>회사에서 3일 5시간 4분 버텨야 해요!</strong></p>
+          <p>🍚 국밥 <strong>30그릇</strong> · ☕ 아메리카노 <strong>66.7잔</strong> · ⏰ 최저시급 알바 <strong>29.1시간</strong> · 💰 월 환산 급여 2,156,880원의 <strong>13.9%</strong></p>
+          <p>판정: 🍚 <strong>잠깐! 이틀 굶고 생각하기</strong></p>
+        </div>
+        <p>같은 에어팟도 월 실수령액 3,000,000원(월 209시간 기준 환산 시급 약 14,354원)이라면 약 20.9시간, <strong>2일 4시간 54분</strong>으로 줄어들어요. 내 소득 기준을 바꿔 가며 비교해 보세요.</p>
+
+        <h2>6. 저장하고 영수증에 담기</h2>
+        <ol>
+          <li><strong>🖼️ 짤 이미지 PNG 저장</strong> — 1,080 × 1,920px(9:16) 고화질 PNG로 저장돼요. 인스타 스토리, 카톡 단체방에 딱 좋아요.</li>
+          <li><strong>📋 결과 텍스트 복사</strong> — 계산 결과를 깔끔한 텍스트로 복사해 카톡·메모에 붙여넣을 수 있어요.</li>
+          <li><strong>🧾 2026 영수증에 이 항목 추가하기</strong> — 이 물건이 <a href="./receipt.html">2026년 내 인생 영수증 카드</a>의 금액 항목으로 자동으로 담겨요. 충동구매를 영수증으로 정산해 보세요!</li>
+        </ol>
+        <div class="callout">💡 <strong>참고:</strong> 여기서 나오는 금액은 세금·4대보험·주휴수당·성과급 등을 반영하지 않은 <strong>단순 환산값</strong>이에요. 재미와 소비 체감용으로 활용해 주세요.</div>
+      </article>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section wrap" id="faq">
+      <h2 class="section-title">자주 묻는 질문</h2>
+      <p class="section-sub">환산기에 대해 자주 받는 질문을 모았어요.</p>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>시급과 월 실수령액 중 어떤 걸 입력해야 하나요?</summary>
+          <div class="faq-a"><p>편한 쪽을 골라 넣으면 돼요. 알바·시급제라면 <strong>시급으로 계산</strong>, 월급제 직장인이라면 통장에 찍히는 <strong>월 실수령액으로</strong> 모드를 고르세요. 월 실수령액 모드는 월 실수령액을 월 근무시간(기본 209시간)으로 나눠 환산 시급을 자동 계산해요.</p></div>
+        </details>
+        <details class="faq">
+          <summary>월 근무시간 209시간은 어떻게 나온 숫자인가요?</summary>
+          <div class="faq-a"><p>주 5일·하루 8시간(주 40시간)에 유급 주휴 8시간을 더한 주 48시간을 한 달 평균 주 수(4.345주)로 곱한 값이에요. 계산식은 <code>(40 + 8) × 365 ÷ 7 ÷ 12 ≈ 209시간</code>이고, 최저임금 월급 환산에도 쓰이는 표준 근무시간이에요. 근무 형태가 다르면 직접 수정할 수 있어요.</p></div>
+        </details>
+        <details class="faq">
+          <summary>"회사에서 N일"은 주말·공휴일도 포함한 기간인가요?</summary>
+          <div class="faq-a"><p>아니요. 하루 <strong>8시간 근무일</strong>만 세어요. 그래서 '3일'은 달력상 3일이 아니라, 8시간씩 일하는 근무일 3일(총 24시간)을 뜻해요. 예를 들어 총 29시간 4분이면 8시간 근무일 3일 + 5시간 4분으로 표시돼요.</p></div>
+        </details>
+        <details class="faq">
+          <summary>계산 결과가 실제 급여나 세금과 다른가요?</summary>
+          <div class="faq-a"><p>네, 다를 수 있어요. 이 환산기는 세금, 4대보험, 주휴수당, 야간·연장 수당, 퇴직금 등을 반영하지 않은 <strong>단순 비교용 계산</strong>이에요. '이 지출이 내 노동 시간으로 얼마만큼인지'를 체감하기 위한 참고용 도구로 활용해 주세요.</p></div>
+        </details>
+        <details class="faq">
+          <summary>결과 이미지는 어떻게 저장하나요? 인앱 브라우저에서 안 되면요?</summary>
+          <div class="faq-a"><p><strong>🖼️ 짤 이미지 PNG 저장</strong> 버튼을 누르면 1,080 × 1,920px PNG가 다운로드 폴더에 저장돼요. 카톡·인스타그램 인앱 브라우저에서 다운로드가 안 되면, 오른쪽 위 메뉴에서 '다른 브라우저로 열기'를 누르거나 미리보기 카드를 길게 눌러 '이미지 저장'을 선택해 주세요.</p></div>
+        </details>
+        <details class="faq">
+          <summary>"2026 영수증에 추가하기"를 누르면 어떻게 되나요?</summary>
+          <div class="faq-a"><p>사고 싶은 물건의 이름과 가격이 이 브라우저에만 저장되면서 <a href="./receipt.html">2026년 내 인생 영수증 카드 생성기</a> 페이지로 이동해요. 이동한 영수증에 그 물건이 금액 항목으로 자동으로 들어가 있으니, 다른 항목과 함께 올해 지출을 정산해 보세요.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="ad-slot" data-placement="worktime-bottom" data-enabled="false" data-client="" data-ad-slot="" hidden aria-hidden="true">광고 영역</div>
+    </div>
+
+    <section class="section section--tight wrap">
+      <p style="text-align:center;margin:0">
+        <a class="btn btn-yellow btn-sm" href="./receipt.html">🧾 올해를 영수증으로 정산하고 싶다면? 인생 영수증 만들기 →</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-brand">🧾 현실영수증 <span>돈과 시간을 솔직하게 계산하는 초간단 도구</span></div>
+      <nav class="footer-nav" aria-label="사이트 정보">
+        <a href="./about.html">소개</a>
+        <a href="./privacy.html">개인정보처리방침</a>
+        <a href="./terms.html">이용약관</a>
+        <a href="./receipt.html">인생 영수증</a>
+        <a href="./worktime.html">시간 환산기</a>
+      </nav>
+      <p class="footer-copy">© 2026 현실영수증. 모든 계산과 이미지 생성은 내 브라우저에서만 이뤄지며, 입력한 내용은 어떤 서버로도 전송되지 않습니다. 이 사이트는 재미와 참고용 도구이며 실제 영수증·급여 정산 효력이 없습니다.</p>
+    </div>
+  </footer>
+
+  <!-- 모바일 하단 고정 액션 바 -->
+  <div class="mobile-bar" aria-label="빠른 작업">
+    <button type="button" class="btn btn-primary" data-action="save-png">🖼️ PNG 저장</button>
+    <button type="button" class="btn btn-yellow" data-action="add-receipt">🧾 영수증에 담기</button>
+  </div>
+
+  <script src="./assets/app.js"></script>
+  <script src="./assets/worktime.js"></script>
+</body>
+</html>

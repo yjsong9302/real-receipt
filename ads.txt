@@ -1,0 +1,7 @@
+# ads.txt — 현실영수증 (https://yjsong9302.github.io/real-receipt/)
+#
+# Google AdSense 승인을 받은 뒤, 아래 주석을 지우고 본인의 게시자 ID로 교체하세요.
+# 형식: google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+#
+# 예시 (실제 발급 ID로 바꾼 뒤 # 제거):
+# google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0

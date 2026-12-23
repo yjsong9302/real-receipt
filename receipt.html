@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>🧾 2026년 내 인생 영수증 카드 생성기 — 현실영수증</title>
+  <meta name="description" content="2026년 내 인생 영수증 카드 생성기. 닉네임과 항목만 채우면 감성 영수증 한 장이 실시간으로 완성됩니다. 테마 3종, 금액·점수 입력, 1,080px 고화질 PNG 저장, 카톡 텍스트 복사까지 전부 무료.">
+  <meta name="theme-color" content="#f7f1e3">
+  <meta property="og:title" content="🧾 2026년 내 인생 영수증 카드 생성기 — 현실영수증">
+  <meta property="og:description" content="올해 제일 잘 산 것부터 최악의 탕진까지, 한 장의 영수증으로 정산해 보세요. 무료 · 가입 없음 · 실시간 미리보기.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./assets/style.css">
+  <!-- AdSense 승인 후 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX 를 본인 게시자 ID로 바꾸세요.
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  -->
+</head>
+<body class="has-mobile-bar">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html" aria-label="현실영수증 홈">
+        <span class="brand-mark" aria-hidden="true">🧾</span>
+        <span class="brand-text"><strong>현실영수증</strong><small>돈과 시간을 솔직하게 계산하는 초간단 도구</small></span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="./receipt.html" class="is-active" aria-current="page">영수증</a>
+        <a href="./worktime.html">시간 환산기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="tool-hero wrap">
+      <h1>🧾 2026년 내 인생 영수증 카드 생성기</h1>
+      <p>올해 제일 잘 산 것부터 최악의 탕진까지, 한 장의 영수증으로 정산해 보세요. 입력하는 즉시 미리보기가 실시간으로 바뀝니다.</p>
+      <div class="tool-badges">
+        <span>무료 · 가입 없음</span>
+        <span>실시간 미리보기</span>
+        <span>1,080px 고화질 PNG</span>
+        <span>카톡 텍스트 복사</span>
+      </div>
+      <p class="breadcrumb"><a href="./index.html">홈</a> › 인생 영수증 카드</p>
+    </section>
+
+    <section class="wrap" aria-label="영수증 카드 생성기">
+      <div class="tool-grid">
+        <!-- 입력 폼 -->
+        <div class="tool-form panel">
+          <form id="receiptForm" novalidate autocomplete="off">
+            <div class="form-block">
+              <h2 class="form-block__title"><span class="num">1</span>기본 정보</h2>
+              <div class="field">
+                <label for="nickname">닉네임</label>
+                <input class="input" id="nickname" type="text" maxlength="16" placeholder="예: 지갑요정" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="receiptTitle">영수증 제목</label>
+                <input class="input" id="receiptTitle" type="text" maxlength="30" placeholder="예: 2026 인생 정산 영수증" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="form-block">
+              <h2 class="form-block__title"><span class="num">2</span>테마</h2>
+              <div class="theme-row" id="themeRow" role="group" aria-label="영수증 테마 선택">
+                <button type="button" class="theme-swatch" data-theme="classic" aria-pressed="true">
+                  <span class="dot" style="background:#FFF3D6" aria-hidden="true"></span>클래식 크림
+                </button>
+                <button type="button" class="theme-swatch" data-theme="dark" aria-pressed="false">
+                  <span class="dot" style="background:#1B1815" aria-hidden="true"></span>블랙 다크
+                </button>
+                <button type="button" class="theme-swatch" data-theme="pink" aria-pressed="false">
+                  <span class="dot" style="background:#FFD3E0" aria-hidden="true"></span>레트로 핑크
+                </button>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <h2 class="form-block__title"><span class="num">3</span>영수증 항목 <small id="itemCount">6 / 12</small></h2>
+              <div class="item-list" id="itemList"></div>
+              <button type="button" class="add-item-btn" id="addItemBtn">＋ 항목 추가하기</button>
+              <p class="hint">기본 6개가 채워져 있어요. <strong>5~7개</strong>면 영수증이 가장 예쁘고, 최대 12개까지 넣을 수 있어요. 각 항목은 <strong>금액(원)</strong> 또는 <strong>점수(0~100점)</strong>로 적을 수 있고, 왼쪽 <strong>💰 금액 / ⭐ 점수</strong> 버튼을 누르면 전환돼요.</p>
+            </div>
+
+            <div class="form-block">
+              <h2 class="form-block__title"><span class="num">4</span>한마디 &amp; 도장</h2>
+              <div class="field">
+                <label for="memo">하단 한마디 메모</label>
+                <textarea class="textarea" id="memo" rows="2" maxlength="90" placeholder="예: 내년엔 조금 덜 쓰고, 진짜 좋은 것에만 쓰기"></textarea>
+              </div>
+              <div class="field">
+                <span class="label" id="ratingLabel">2026 만족도 별점</span>
+                <div class="rating-row">
+                  <div class="stars" id="ratingRow" role="radiogroup" aria-labelledby="ratingLabel">
+                    <button type="button" class="star" data-value="1" role="radio" aria-checked="false" aria-label="1점">☆</button>
+                    <button type="button" class="star" data-value="2" role="radio" aria-checked="false" aria-label="2점">☆</button>
+                    <button type="button" class="star" data-value="3" role="radio" aria-checked="false" aria-label="3점">☆</button>
+                    <button type="button" class="star" data-value="4" role="radio" aria-checked="true" aria-label="4점">★</button>
+                    <button type="button" class="star" data-value="5" role="radio" aria-checked="false" aria-label="5점">☆</button>
+                  </div>
+                  <span class="rating-value" id="ratingValue">4 / 5</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="stamp">도장 텍스트</label>
+                <input class="input" id="stamp" type="text" maxlength="22" placeholder="예: 행복하게 탕진함" autocomplete="off">
+                <p class="hint">실제 영수증 도장처럼 비스듬히 찍혀요. (최대 22자, 두 줄까지)</p>
+              </div>
+            </div>
+
+            <div>
+              <button type="button" class="btn btn-ghost btn-sm" id="resetBtn">🔄 입력 초기화 (기본값으로 되돌리기)</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 실시간 미리보기 + 액션 -->
+        <div class="tool-preview">
+          <div class="preview-sticky">
+            <div class="preview-head">
+              <h2>실시간 미리보기</h2>
+              <span>자동 저장 중 · 내 브라우저에만</span>
+            </div>
+            <div class="receipt-stage">
+              <canvas id="receiptCanvas" role="img" aria-label="2026 인생 영수증 실시간 미리보기 이미지"></canvas>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn-primary btn-block" data-action="save-png">🖼️ PNG 이미지 저장 (1,080px 고화질)</button>
+              <div class="actions-row">
+                <button type="button" class="btn btn-dark" data-action="copy-text">📋 결과 텍스트 복사</button>
+                <a class="btn" href="./worktime.html">💸 시간 환산기</a>
+              </div>
+            </div>
+            <p class="preview-note">입력한 내용은 이 브라우저(localStorage)에만 자동 저장돼요. 서버로 전송되지 않아요.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 광고 자리: AdSense 승인 후 활성화 -->
+      <div class="ad-slot" data-placement="receipt-below" data-enabled="false" data-client="" data-ad-slot="" hidden aria-hidden="true">광고 영역</div>
+    </section>
+
+    <!-- 사용 가이드 -->
+    <section class="section wrap" id="guide">
+      <h2 class="section-title">이렇게 쓰면 더 맛있어요</h2>
+      <p class="section-sub">처음이어도 기본값 그대로 저장만 눌러도 완성! 조금만 바꾸면 나만의 연말 결산 카드가 돼요.</p>
+      <article class="prose">
+        <h2>1. 기본값이 이미 예쁘게 채워져 있어요</h2>
+        <p>페이지를 열면 닉네임, 제목, 항목 6개, 한마디 메모, 도장까지 기본값이 들어가 있어요. 아무것도 입력하지 않고 <strong>PNG 이미지 저장</strong>만 눌러도 완성된 영수증을 받을 수 있어요. 닉네임과 항목 이름만 내 이야기로 바꿔 보세요.</p>
+
+        <h2>2. 영수증에 담기 좋은 항목 7가지</h2>
+        <ul>
+          <li><strong>올해 제일 잘 산 것</strong> — 쓸수록 뿌듯했던 소비 (금액)</li>
+          <li><strong>최악의 탕진</strong> — 왜 샀는지 기억도 안 나는 지출 (금액)</li>
+          <li><strong>올해 최다 소비</strong> — 배달음식, 커피, 택시 등 1등 지출 (금액)</li>
+          <li><strong>올해의 웃픈 순간</strong> — 지갑이 가장 아팠던 순간 (점수)</li>
+          <li><strong>2027년 소원 (이뤄질 확률)</strong> — 내년 목표의 실현 가능성 (점수)</li>
+          <li><strong>내년에도 또 살 것</strong> — 후회 없이 또 지를 것 (금액)</li>
+          <li><strong>나를 웃게 한 소비</strong> — 돈이 아깝지 않았던 행복 (금액)</li>
+        </ul>
+        <p>항목은 5~7개일 때 영수증이 가장 자연스럽고, 최대 12개까지 추가할 수 있어요. <strong>＋ 항목 추가하기</strong> 버튼으로 빈 항목을 넣고, 이름과 값을 적어 주세요.</p>
+
+        <h2>3. 금액 항목은 합계, 점수 항목은 평균으로</h2>
+        <p>각 항목의 <strong>💰 금액 / ⭐ 점수</strong> 버튼을 누르면 입력 방식이 바뀌어요.</p>
+        <ul>
+          <li><strong>금액(원)</strong> 항목은 자동으로 모두 더해져 <strong>총 결제 금액</strong>으로 표시돼요.</li>
+          <li><strong>점수(0~100점)</strong> 항목은 <strong>평균 점수</strong>로 표시되고, 영수증에서는 강조색으로 보여요.</li>
+        </ul>
+        <p>그래서 "얼마 썼나"는 금액으로, "만족했나"는 점수로 나눠 적으면 한눈에 정산이 돼요.</p>
+
+        <h2>4. 테마 3종, 분위기 바꾸기</h2>
+        <ul>
+          <li><strong>클래식 크림</strong> — 따뜻한 종이 영수증 감성. 어떤 피드에 올려도 잘 어울려요.</li>
+          <li><strong>블랙 다크</strong> — 까만 영수증에 노란 포인트. 밤 감성, 시크한 피드에 잘 맞아요.</li>
+          <li><strong>레트로 핑크</strong> — 귀엽고 Y2K 감성. 친구들이랑 장난스럽게 공유하기 좋아요.</li>
+        </ul>
+
+        <h2>5. 저장하고 공유하는 법</h2>
+        <ol>
+          <li><strong>🖼️ PNG 이미지 저장</strong> — 폭 1,080px 고화질 PNG가 다운로드 폴더에 저장돼요. 인스타 스토리, 카카오톡 프로필·단체방에 올리기 좋아요.</li>
+          <li><strong>📋 결과 텍스트 복사</strong> — 이미지 없이 카톡 채팅방에 바로 붙여넣을 수 있는 깔끔한 텍스트로 복사돼요.</li>
+          <li><strong>자동 저장</strong> — 입력하는 동안 이 브라우저에 자동으로 저장돼요. 페이지를 새로고침하거나 나중에 다시 와도 이어서 고칠 수 있고, <strong>🔄 입력 초기화</strong> 버튼으로 기본값으로 되돌릴 수 있어요.</li>
+        </ol>
+
+        <h2>6. 시간 환산기와 함께 쓰기</h2>
+        <p><a href="./worktime.html">이거 사려면 몇 시간 일해야 해? 환산기</a>에서 사고 싶은 물건을 계산한 뒤 <strong>🧾 2026 영수증에 이 항목 추가하기</strong> 버튼을 누르면, 그 물건이 이 영수증의 금액 항목으로 자동으로 담겨요. "올해 최다 소비"를 올해 가장 아팠던 결제로 채워 보세요!</p>
+
+        <div class="callout">💡 <strong>팁:</strong> 카톡·인스타그램 인앱 브라우저에서 PNG 저장이 안 된다면, 오른쪽 위 메뉴에서 '다른 브라우저로 열기(Safari/Chrome)'를 누르거나 미리보기 이미지를 길게 눌러 '이미지 저장'을 선택해 주세요.</div>
+      </article>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section wrap" id="faq">
+      <h2 class="section-title">자주 묻는 질문</h2>
+      <p class="section-sub">영수증 카드 생성기에 대해 궁금한 점을 모았어요.</p>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>정말 무료인가요? 워터마크나 사용 횟수 제한이 있나요?</summary>
+          <div class="faq-a"><p>완전 무료이고 횟수 제한도 없어요. 회원가입·로그인 없이 누구나 몇 번이든 만들 수 있어요. 운영 비용은 사이트 광고 수익으로 충당할 예정이에요.</p></div>
+        </details>
+        <details class="faq">
+          <summary>입력한 닉네임과 항목이 어디로 전송되나요?</summary>
+          <div class="faq-a"><p>어디로도 전송되지 않아요. 이 사이트는 서버나 데이터베이스가 없는 정적 웹사이트로, 영수증 이미지 생성까지 100% 내 브라우저에서만 처리돼요. 자동 저장은 내 기기의 브라우저 저장소(localStorage)에만 남고, <strong>입력 초기화</strong> 버튼이나 브라우저 데이터 삭제로 언제든 지울 수 있어요.</p></div>
+        </details>
+        <details class="faq">
+          <summary>PNG 저장 버튼을 눌렀는데 이미지가 저장되지 않아요.</summary>
+          <div class="faq-a"><p>카카오톡·인스타그램·네이버 앱 같은 인앱 브라우저에서는 파일 다운로드가 제한될 수 있어요. 이럴 때는 ① 오른쪽 위 메뉴에서 '기본 브라우저(Safari/Chrome)로 열기'를 선택하거나, ② 미리보기 영수증 이미지를 손가락으로 길게 눌러 '이미지 저장'을 눌러 주세요. PC에서는 다운로드 폴더에 바로 저장돼요.</p></div>
+        </details>
+        <details class="faq">
+          <summary>항목은 몇 개까지 넣을 수 있나요? 점수는 어떻게 쓰나요?</summary>
+          <div class="faq-a"><p>항목은 최소 1개, 최대 12개까지 넣을 수 있어요. 5~7개일 때 가장 영수증답게 보여요. 각 항목의 <strong>💰 금액</strong> 버튼을 누르면 <strong>⭐ 점수</strong>로 바뀌고, 0~100 사이 숫자를 넣으면 100점 만점 기준으로 평균이 계산돼요. 예를 들어 '올해의 웃픈 순간 92점', '2027년 소원 (이뤄질 확률) 73점'처럼 재미있게 표현할 수 있어요.</p></div>
+        </details>
+        <details class="faq">
+          <summary>이 영수증을 실제 지출 증빙으로 쓸 수 있나요?</summary>
+          <div class="faq-a"><p>아니요. 이 영수증은 재미와 연말 결산·공유를 위한 카드일 뿐이며, 실제 결제 내역이나 세금·경비 증빙 효력이 없어요. 정확한 지출 내역은 카드사·은행 앱이나 현금영수증을 확인해 주세요.</p></div>
+        </details>
+        <details class="faq">
+          <summary>휴대폰을 바꾸거나 다른 기기에서 열면 입력한 내용이 보이나요?</summary>
+          <div class="faq-a"><p>아니요. 자동 저장은 지금 쓰는 브라우저에만 이뤄지기 때문에 다른 기기나 다른 브라우저에서는 보이지 않아요. 기기를 옮기고 싶다면 <strong>PNG 이미지 저장</strong>이나 <strong>결과 텍스트 복사</strong>로 결과를 보관해 주세요.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="ad-slot" data-placement="receipt-bottom" data-enabled="false" data-client="" data-ad-slot="" hidden aria-hidden="true">광고 영역</div>
+    </div>
+
+    <section class="section section--tight wrap">
+      <p class="tool-badges" style="margin-top:0">
+        <a class="btn btn-sm" href="./worktime.html" style="text-decoration:none">💸 사고 싶은 게 있다면? 시간 환산기 →</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-brand">🧾 현실영수증 <span>돈과 시간을 솔직하게 계산하는 초간단 도구</span></div>
+      <nav class="footer-nav" aria-label="사이트 정보">
+        <a href="./about.html">소개</a>
+        <a href="./privacy.html">개인정보처리방침</a>
+        <a href="./terms.html">이용약관</a>
+        <a href="./receipt.html">인생 영수증</a>
+        <a href="./worktime.html">시간 환산기</a>
+      </nav>
+      <p class="footer-copy">© 2026 현실영수증. 모든 계산과 이미지 생성은 내 브라우저에서만 이뤄지며, 입력한 내용은 어떤 서버로도 전송되지 않습니다. 이 사이트는 재미와 참고용 도구이며 실제 영수증·급여 정산 효력이 없습니다.</p>
+    </div>
+  </footer>
+
+  <!-- 모바일 하단 고정 액션 바 -->
+  <div class="mobile-bar" aria-label="빠른 작업">
+    <button type="button" class="btn btn-primary" data-action="save-png">🖼️ PNG 저장</button>
+    <button type="button" class="btn btn-dark" data-action="copy-text">📋 텍스트 복사</button>
+  </div>
+
+  <script src="./assets/app.js"></script>
+  <script src="./assets/receipt.js"></script>
+</body>
+</html>

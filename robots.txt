@@ -1,0 +1,8 @@
+# 현실영수증 robots.txt
+# 배포 주소: https://yjsong9302.github.io/real-receipt/
+# (커스텀 도메인을 연결하면 아래 Sitemap 주소도 함께 바꿔 주세요.)
+
+User-agent: *
+Allow: /
+
+Sitemap: https://yjsong9302.github.io/real-receipt/sitemap.xml
