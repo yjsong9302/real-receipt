@@ -688,12 +688,13 @@ body[data-theme="pink"] {
 }
 
 .hero--wt {
-  padding: 42px 0 24px;
+  padding: 38px 0 22px;
 }
 
 .hero--wt h1 {
-  font-size: clamp(28px, 6.2vw, 40px);
+  font-size: clamp(24px, 5.6vw, 36px);
   word-break: keep-all;
+  text-wrap: balance;
 }
 
 .hero--wt p {
@@ -710,7 +711,7 @@ body[data-theme="pink"] {
 .quick-items {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
   margin-bottom: 20px;
 }
 
@@ -721,8 +722,8 @@ body[data-theme="pink"] {
   background: #f7f7f9;
   color: #3f3f46;
   border-radius: 999px;
-  padding: 8px 14px;
-  font-size: 13.5px;
+  padding: 7px 11px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: -0.01em;
   cursor: pointer;
