@@ -3,118 +3,113 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>2026 인생 영수증 — 현실영수증</title>
-  <meta name="description" content="딱 한 장으로 올해 정산 끝. 버튼 한 번으로 뽑는 2026 인생 영수증, 내 거로 고치고 이미지로 저장하세요.">
-  <meta name="theme-color" content="#F4F5F7">
-  <meta property="og:title" content="2026 인생 영수증 — 현실영수증">
-  <meta property="og:description" content="딱 한 장으로 올해 정산 끝. 버튼 한 번으로 뽑는 2026 인생 영수증.">
+  <title>이거 사려면 몇 시간 버텨야 해? — 팩폭계산기</title>
+  <meta name="description" content="물건 가격과 내 월급만 넣으면 끝. 사고 싶은 것 하나가 내 노동 몇 시간인지, 국밥 몇 그릇인지 바로 알려 주고 공유 카드로 저장해 주는 초간단 팩폭 계산기.">
+  <meta name="theme-color" content="#F5F5F7">
+  <meta property="og:title" content="이거 사려면 몇 시간 버텨야 해? — 팩폭계산기">
+  <meta property="og:description" content="에어팟 30만 원 = 25시간. 가격과 월급만 넣으면 끝.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111111'/%3E%3Cpath d='M31 20h38v60l-6.3-4.2L56.3 80 50 75.8 43.7 80 37.3 75.8 31 80V20z' fill='%23ffffff'/%3E%3Cpath d='M39 35h22M39 45h22M39 55h15' stroke='%23111111' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:url" content="https://yjsong9302.github.io/real-receipt/">
+  <link rel="canonical" href="https://yjsong9302.github.io/real-receipt/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23111111'/%3E%3Cpath d='M56 14 28 56h16l-4 30 28-42H52l4-30Z' fill='%23ffffff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./assets/style.css">
   <!-- AdSense 승인 후 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX 를 본인 게시자 ID로 바꾸세요.
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
   -->
 </head>
-<body>
+<body data-theme="white">
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="./index.html" aria-label="현실영수증 홈">
-        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h14v19l-2.3-1.5L14.4 21.5 12 20l-2.4 1.5L7.3 20 5 21.5v-19Z" fill="#111111"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <span>현실영수증</span>
+      <a class="brand" href="./index.html" aria-label="팩폭계산기 홈">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6.5" fill="#111111"/><path d="M13.4 4.8 7.4 13h3.8l-1 6.2 6-8.4h-3.9l1.1-6Z" fill="#ffffff"/></svg>
+        <span>팩폭계산기</span>
       </a>
-      <nav class="tabs" aria-label="도구 선택">
-        <a href="./index.html" class="is-active" aria-current="page">영수증</a>
-        <a href="./worktime.html">팩폭 계산기</a>
-      </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="receipt-tool">
-      <div class="hero">
-        <h1>2026 인생 영수증</h1>
-        <p>딱 한 장으로 올해 정산 끝.</p>
+  <main class="container container--narrow">
+    <section class="wt">
+      <div class="hero hero--wt">
+        <h1>이거 사려면 몇 시간 버텨야 해?</h1>
+        <p>가격과 월급만 넣으면 끝.</p>
       </div>
 
-      <div class="chips" id="catChips" role="group" aria-label="카테고리 뽑기">
-        <button type="button" class="chip" data-cat="탕진" aria-pressed="false">탕진</button>
-        <button type="button" class="chip" data-cat="직장" aria-pressed="false">직장</button>
-        <button type="button" class="chip" data-cat="배달·커피" aria-pressed="false">배달·커피</button>
-        <button type="button" class="chip" data-cat="현생" aria-pressed="false">현생</button>
-        <button type="button" class="chip" data-cat="전체" aria-pressed="false">전체 랜덤</button>
-        <button type="button" class="chip chip--roll" id="rollBtn">🎲 다시 뽑기</button>
+      <div class="wt-card">
+        <div class="quick-items" id="itemChips" role="group" aria-label="빠른 아이템 선택"></div>
+
+        <div class="wt-field">
+          <label for="wtName">물건 이름</label>
+          <div class="input-affix">
+            <input id="wtName" type="text" maxlength="20" autocomplete="off" placeholder="에어팟">
+          </div>
+        </div>
+
+        <div class="wt-field">
+          <label for="wtPrice">가격</label>
+          <div class="input-affix">
+            <input id="wtPrice" type="text" inputmode="numeric" autocomplete="off" placeholder="300,000">
+            <span>원</span>
+          </div>
+        </div>
+
+        <div class="wt-field">
+          <div class="wt-field__row">
+            <label for="wtIncome" id="wtIncomeLabel">내 월급</label>
+            <button type="button" class="link-btn" id="wtModeToggle">시급 전환</button>
+          </div>
+          <div class="input-affix">
+            <input id="wtIncome" type="text" inputmode="numeric" autocomplete="off" placeholder="2,500,000">
+            <span>원</span>
+          </div>
+          <div class="quick-chips" id="wtChips" role="group" aria-label="빠른 선택"></div>
+        </div>
+
+        <div class="preview-wrap">
+          <article class="wt-preview" id="wtPreview" aria-label="공유 카드 미리보기">
+            <div class="wt-preview__brand">팩폭계산기</div>
+            <div class="wt-preview__item" id="wtPvName">에어팟</div>
+            <div class="wt-preview__price" id="wtPvPrice">300,000원</div>
+            <div class="wt-preview__hours" id="wtHours">25시간</div>
+            <div class="wt-preview__days" id="wtDays">하루 8시간 기준 · 3일 1시간</div>
+            <p class="wt-preview__verdict" id="wtVerdict">“이거 사면 이번 주 삼각김밥”</p>
+            <button type="button" class="wt-reshuffle" id="wtShuffle">↻ 멘트 바꾸기</button>
+            <div class="wt-preview__stats">
+              <div class="wt-stat"><span class="wt-stat__label">국밥</span><strong id="wtStat1">30그릇</strong></div>
+              <div class="wt-stat"><span class="wt-stat__label">커피</span><strong id="wtStat2">67잔</strong></div>
+              <div class="wt-stat"><span class="wt-stat__label" id="wtStat3Label">월급의</span><strong id="wtStat3">12%</strong></div>
+            </div>
+            <div class="wt-preview__foot">yjsong9302.github.io/real-receipt</div>
+          </article>
+
+          <div class="theme-dots" id="wtThemes" role="group" aria-label="카드 테마">
+            <button type="button" class="theme-dot theme-dot--white is-active" data-theme="white" aria-label="화이트 미니멀" aria-pressed="true" title="화이트 미니멀"></button>
+            <button type="button" class="theme-dot theme-dot--black" data-theme="black" aria-label="시크 블랙" aria-pressed="false" title="시크 블랙"></button>
+            <button type="button" class="theme-dot theme-dot--pink" data-theme="pink" aria-label="핑크 카드" aria-pressed="false" title="핑크 카드"></button>
+          </div>
+        </div>
+
+        <div class="wt-actions">
+          <button type="button" class="btn btn--primary" id="wtSave">이미지 저장</button>
+          <div class="wt-actions__row">
+            <button type="button" class="btn btn--ghost" id="wtLink">공유 링크 복사</button>
+            <button type="button" class="btn btn--ghost" id="wtCopy">텍스트 복사</button>
+          </div>
+        </div>
       </div>
-
-      <article class="receipt" id="receiptCard" aria-label="2026 인생 영수증 미리보기">
-        <div class="receipt__brand">현실영수증</div>
-        <h2 class="receipt__title" id="rTitle">2026 인생 영수증</h2>
-        <div class="receipt__meta"><span id="rNick">@지갑요정</span><span id="rDate">2026.12.23</span></div>
-        <div class="dash"></div>
-        <ul class="receipt__items" id="rItems"></ul>
-        <div class="dash"></div>
-        <div class="receipt__total" id="rTotalRow">
-          <span id="rTotalLabel">총 결제 금액</span>
-          <strong id="rTotal">0원</strong>
-        </div>
-        <div class="receipt__bottom" id="rBottom">
-          <p class="receipt__memo" id="rMemo"></p>
-          <span class="receipt__stamp" id="rStamp" hidden></span>
-        </div>
-        <div class="dash"></div>
-        <div class="receipt__barcode" aria-hidden="true"></div>
-        <div class="receipt__num">2026 1223 0001 2026</div>
-        <div class="receipt__foot">현실영수증</div>
-      </article>
-
-      <div class="actions">
-        <button type="button" class="btn btn--primary" id="saveBtn">이미지 저장</button>
-        <button type="button" class="btn btn--ghost" id="copyBtn">텍스트 복사</button>
-      </div>
-
-      <button type="button" class="text-btn" id="editToggle" aria-expanded="false" aria-controls="editPanel">내 거로 직접 수정하기</button>
-
-      <section class="edit-panel" id="editPanel" hidden aria-label="내 거로 직접 수정하기">
-        <h2 class="edit-panel__title">내 거로 수정</h2>
-        <div class="field">
-          <label for="eNick">닉네임</label>
-          <input class="input" id="eNick" type="text" maxlength="16" autocomplete="off" placeholder="@지갑요정">
-        </div>
-        <div class="field">
-          <label for="eTitle">제목</label>
-          <input class="input" id="eTitle" type="text" maxlength="24" autocomplete="off" placeholder="2026 인생 영수증">
-        </div>
-        <div class="field">
-          <span class="label">항목</span>
-          <div class="edit-items" id="eItems"></div>
-          <button type="button" class="text-btn text-btn--sm" id="addItemBtn">+ 항목 추가</button>
-        </div>
-        <div class="field">
-          <label for="eMemo">한마디</label>
-          <input class="input" id="eMemo" type="text" maxlength="60" autocomplete="off" placeholder="딱 한 줄이면 충분해요">
-        </div>
-        <div class="field">
-          <label for="eStamp">도장</label>
-          <input class="input" id="eStamp" type="text" maxlength="12" autocomplete="off" placeholder="합리적 탕진">
-        </div>
-        <div class="edit-panel__foot">
-          <button type="button" class="btn btn--ghost btn--sm" id="resetBtn">기본값으로 되돌리기</button>
-          <button type="button" class="btn btn--primary btn--sm" id="doneBtn">완료</button>
-        </div>
-      </section>
 
       <!-- 광고 자리: AdSense 승인 후 data-enabled="true" data-client="ca-pub-..." data-ad-slot="..." 를 채우면 표시됩니다. -->
-      <div class="ad-slot" data-placement="home-mid" data-enabled="false" data-client="" data-ad-slot="" hidden aria-hidden="true">광고 영역</div>
+      <div class="ad-slot" data-placement="worktime-below" data-enabled="false" data-client="" data-ad-slot="" hidden aria-hidden="true">광고 영역</div>
     </section>
   </main>
 
   <footer class="site-footer">
     <nav class="footer-links" aria-label="사이트 정보">
-      <a href="./about.html">소개</a><span>·</span><a href="./privacy.html">개인정보</a><span>·</span><a href="./terms.html">이용약관</a>
+      <a href="./about.html">소개</a><span>·</span><a href="./privacy.html">개인정보</a><span>·</span><a href="./terms.html">이용약관</a><span>·</span><a href="./receipt.html">2026 인생 영수증</a>
     </nav>
     <p class="footer-copy">© 2026 현실영수증</p>
   </footer>
 
   <script src="./assets/app.js"></script>
-  <script src="./assets/receipt.js"></script>
+  <script src="./assets/worktime.js"></script>
 </body>
 </html>

@@ -833,11 +833,51 @@
     return canvas;
   };
 
-  /* ------------------------------ 팩폭 계산기 짤 카드 Canvas (1080×1350) ------------------------------ */
+  /* ------------------------------ 팩폭 계산기 카드 Canvas (1080×1350) ------------------------------ */
+
+  FR.WT_THEMES = {
+    white: {
+      bg: '#F5F5F7',
+      card: '#FFFFFF',
+      ink: '#111111',
+      sub: '#6B7280',
+      faint: '#A1A5AE',
+      line: '#E5E7EB',
+      border: 'rgba(17, 17, 17, 0.06)',
+      accent: '#E11D48',
+      shadow: 'rgba(17, 17, 17, 0.10)'
+    },
+    black: {
+      bg: '#050506',
+      card: '#17171A',
+      ink: '#FAFAFA',
+      sub: '#A1A1AA',
+      faint: '#71717A',
+      line: 'rgba(255, 255, 255, 0.14)',
+      border: 'rgba(255, 255, 255, 0.08)',
+      accent: '#FF5C6C',
+      shadow: 'rgba(0, 0, 0, 0.45)'
+    },
+    pink: {
+      bg: '#FFE8F1',
+      card: '#FFD0E2',
+      ink: '#2A0B19',
+      sub: '#8A4560',
+      faint: '#B47F96',
+      line: 'rgba(194, 24, 91, 0.20)',
+      border: 'rgba(194, 24, 91, 0.14)',
+      accent: '#C2185B',
+      shadow: 'rgba(194, 24, 91, 0.14)'
+    }
+  };
+
+  FR.WT_FOOTER = 'yjsong9302.github.io/real-receipt';
 
   FR.renderWorktimeCanvas = function (data) {
     var W = 1080;
     var H = 1350;
+    var themeKey = data.theme && FR.WT_THEMES[data.theme] ? data.theme : 'white';
+    var T = FR.WT_THEMES[themeKey];
     var canvas = document.createElement('canvas');
     canvas.width = W;
     canvas.height = H;
@@ -845,7 +885,7 @@
     var mid = W / 2;
 
     /* 배경 */
-    ctx.fillStyle = '#F4F5F7';
+    ctx.fillStyle = T.bg;
     ctx.fillRect(0, 0, W, H);
 
     /* 카드 */
@@ -854,101 +894,112 @@
     var cw = W - 112;
     var ch = H - 112;
     ctx.save();
-    ctx.shadowColor = 'rgba(17, 17, 17, 0.10)';
+    ctx.shadowColor = T.shadow;
     ctx.shadowBlur = 56;
     ctx.shadowOffsetY = 22;
-    ctx.fillStyle = '#FFFFFF';
-    FR.roundRect(ctx, cx0, cy0, cw, ch, 48);
+    ctx.fillStyle = T.card;
+    FR.roundRect(ctx, cx0, cy0, cw, ch, 56);
     ctx.fill();
     ctx.restore();
+
+    if (T.border) {
+      ctx.save();
+      ctx.strokeStyle = T.border;
+      ctx.lineWidth = 2;
+      FR.roundRect(ctx, cx0 + 1, cy0 + 1, cw - 2, ch - 2, 55);
+      ctx.stroke();
+      ctx.restore();
+    }
 
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'center';
 
     /* 브랜드 */
-    ctx.fillStyle = '#9CA3AF';
-    ctx.font = FR.font(700, 24);
-    FR.drawTracked(ctx, '현실영수증', mid, 138, 8);
+    ctx.fillStyle = T.faint;
+    ctx.font = FR.font(800, 24);
+    FR.drawTracked(ctx, '팩폭계산기', mid, 140, 9);
 
     /* 물건 이름 */
     var name = String(data.name || '').trim() || '이것';
-    var nameSize = 46;
-    ctx.font = FR.font(700, nameSize);
+    var nameSize = 48;
+    ctx.font = FR.font(800, nameSize);
     while (ctx.measureText(name).width > 800 && nameSize > 26) {
       nameSize -= 2;
-      ctx.font = FR.font(700, nameSize);
+      ctx.font = FR.font(800, nameSize);
     }
-    ctx.fillStyle = '#111111';
-    ctx.fillText(name, mid, 258, 800);
+    ctx.fillStyle = T.ink;
+    ctx.fillText(name, mid, 252, 800);
 
     /* 가격 */
-    ctx.fillStyle = '#6B7280';
-    ctx.font = FR.font(500, 32);
-    ctx.fillText(FR.num(data.price) + '원', mid, 322);
+    ctx.fillStyle = T.sub;
+    ctx.font = FR.font(500, 31);
+    ctx.fillText(FR.won(data.price), mid, 316);
 
-    /* 큰 숫자 */
+    /* 큰 시간 숫자 */
     var hoursText = data.hoursText || '0시간';
-    var hSize = 172;
+    var hSize = 184;
     ctx.font = FR.font(800, hSize);
     while (ctx.measureText(hoursText).width > 840 && hSize > 84) {
       hSize -= 6;
       ctx.font = FR.font(800, hSize);
     }
-    ctx.fillStyle = '#111111';
-    ctx.fillText(hoursText, mid, 488, 840);
+    ctx.fillStyle = T.ink;
+    ctx.fillText(hoursText, mid, 492, 840);
 
     /* 보조 줄 */
-    ctx.fillStyle = '#6B7280';
-    ctx.font = FR.font(500, 32);
+    ctx.fillStyle = T.sub;
+    ctx.font = FR.font(500, 31);
     ctx.fillText(data.daysText || '', mid, 622, 800);
 
     /* 점선 */
-    FR.dashLine(ctx, 170, 910, 700, '#D1D5DB');
+    FR.dashLine(ctx, 170, 910, 706, T.line);
 
-    /* 한 줄 평 */
-    ctx.fillStyle = '#E11D48';
-    ctx.font = FR.font(700, 40);
+    /* 멘트 */
+    ctx.fillStyle = T.accent;
+    ctx.font = FR.font(800, 42);
     var vLines = FR.wrapLines(ctx, data.verdict || '', 820);
-    var vBlockCenter = 778;
-    var vStart = vBlockCenter - ((vLines.length - 1) * 54) / 2;
+    var vStep = 58;
+    var vCenter = 792;
+    var vStart = vCenter - ((vLines.length - 1) * vStep) / 2;
     for (var i = 0; i < vLines.length; i++) {
-      ctx.fillText(vLines[i], mid, vStart + i * 54, 820);
+      ctx.fillText(vLines[i], mid, vStart + i * vStep, 820);
     }
 
     /* 점선 */
-    FR.dashLine(ctx, 170, 910, 956, '#D1D5DB');
+    FR.dashLine(ctx, 170, 910, 946, T.line);
 
     /* 3가지 지표 */
     var cols = [236, 540, 844];
     var stats = data.stats || [];
     for (var s = 0; s < 3; s++) {
       var st = stats[s] || { value: '—', label: '' };
-      var vsize = 46;
-      ctx.fillStyle = '#111111';
+      ctx.fillStyle = T.sub;
+      ctx.font = FR.font(500, 26);
+      ctx.fillText(st.label || '', cols[s], 1012, 260);
+
+      var vsize = 52;
+      ctx.fillStyle = T.ink;
       ctx.font = FR.font(800, vsize);
-      while (ctx.measureText(st.value).width > 250 && vsize > 24) {
+      while (ctx.measureText(st.value).width > 260 && vsize > 24) {
         vsize -= 2;
         ctx.font = FR.font(800, vsize);
       }
-      ctx.fillText(st.value, cols[s], 1044, 260);
-      ctx.fillStyle = '#6B7280';
-      ctx.font = FR.font(500, 24);
-      ctx.fillText(st.label, cols[s], 1106, 260);
+      ctx.fillText(st.value, cols[s], 1078, 270);
     }
 
-    ctx.strokeStyle = '#E5E7EB';
+    ctx.strokeStyle = T.line;
     ctx.lineWidth = 2;
     [388, 692].forEach(function (x) {
       ctx.beginPath();
-      ctx.moveTo(x, 1002);
-      ctx.lineTo(x, 1132);
+      ctx.moveTo(x, 984);
+      ctx.lineTo(x, 1110);
       ctx.stroke();
     });
 
-    /* 푸터 */
-    ctx.fillStyle = '#C4C7CE';
+    /* 푸터 — 작은 주소 (워터마크 없음) */
+    ctx.fillStyle = T.faint;
     ctx.font = FR.font(600, 22);
-    FR.drawTracked(ctx, '현실영수증', mid, 1262, 8);
+    FR.drawTracked(ctx, data.footer || FR.WT_FOOTER, mid, 1242, 1.5);
 
     return canvas;
   };

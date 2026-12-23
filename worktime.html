@@ -2,102 +2,28 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>이거 사려면 몇 시간 버텨야 해? — 현실영수증</title>
-  <meta name="description" content="물건 가격과 내 월급만 넣으면 끝. 사고 싶은 것 하나가 내 노동 몇 시간인지, 국밥 몇 그릇인지 바로 알려 주는 초간단 팩폭 계산기.">
-  <meta name="theme-color" content="#F4F5F7">
-  <meta property="og:title" content="이거 사려면 몇 시간 버텨야 해? — 현실영수증">
-  <meta property="og:description" content="에어팟 30만 원 = 25시간. 가격과 월급만 넣으면 끝.">
-  <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111111'/%3E%3Cpath d='M31 20h38v60l-6.3-4.2L56.3 80 50 75.8 43.7 80 37.3 75.8 31 80V20z' fill='%23ffffff'/%3E%3Cpath d='M39 35h22M39 45h22M39 55h15' stroke='%23111111' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>팩폭 계산기 — 팩폭계산기</title>
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url=./index.html">
+  <meta name="theme-color" content="#F5F5F7">
+  <link rel="canonical" href="./index.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23111111'/%3E%3Cpath d='M56 14 28 56h16l-4 30 28-42H52l4-30Z' fill='%23ffffff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./assets/style.css">
-  <!-- AdSense 승인 후 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX 를 본인 게시자 ID로 바꾸세요.
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
-  -->
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="./index.html" aria-label="현실영수증 홈">
-        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h14v19l-2.3-1.5L14.4 21.5 12 20l-2.4 1.5L7.3 20 5 21.5v-19Z" fill="#111111"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <span>현실영수증</span>
-      </a>
-      <nav class="tabs" aria-label="도구 선택">
-        <a href="./index.html">영수증</a>
-        <a href="./worktime.html" class="is-active" aria-current="page">팩폭 계산기</a>
-      </nav>
+  <main class="redirect">
+    <div>
+      <p>팩폭 계산기는 새 주소로 옮겼어요.</p>
+      <a href="./index.html">팩폭 계산기로 이동 →</a>
     </div>
-  </header>
-
-  <main class="container">
-    <section class="wt">
-      <div class="hero">
-        <h1>이거 사려면 몇 시간 버텨야 해?</h1>
-        <p>가격과 월급만 넣으면 끝.</p>
-      </div>
-
-      <div class="wt-card">
-        <div class="wt-field">
-          <label for="wtName">물건</label>
-          <div class="input-affix">
-            <input id="wtName" type="text" maxlength="20" autocomplete="off" placeholder="에어팟">
-          </div>
-        </div>
-
-        <div class="wt-field">
-          <label for="wtPrice">가격</label>
-          <div class="input-affix">
-            <input id="wtPrice" type="text" inputmode="numeric" autocomplete="off" placeholder="300,000">
-            <span>원</span>
-          </div>
-        </div>
-
-        <div class="wt-field">
-          <div class="wt-field__row">
-            <label for="wtIncome" id="wtIncomeLabel">내 월급</label>
-            <button type="button" class="link-btn" id="wtModeToggle">시급으로 바꾸기</button>
-          </div>
-          <div class="input-affix">
-            <input id="wtIncome" type="text" inputmode="numeric" autocomplete="off" placeholder="2,500,000">
-            <span>원</span>
-          </div>
-          <div class="quick-chips" id="wtChips" role="group" aria-label="빠른 선택"></div>
-        </div>
-
-        <div class="dash"></div>
-
-        <div class="wt-result" id="wtResult">
-          <div class="wt-hours" id="wtHours">25시간</div>
-          <div class="wt-days" id="wtDays">하루 8시간 기준 · 3일 1시간</div>
-          <p class="wt-verdict" id="wtVerdict">이거 사면 이번 주 삼각김밥</p>
-          <div class="wt-stats">
-            <div class="wt-stat"><strong id="wtStat1">30그릇</strong><span>국밥</span></div>
-            <div class="wt-stat"><strong id="wtStat2">67잔</strong><span>커피</span></div>
-            <div class="wt-stat"><strong id="wtStat3">12%</strong><span id="wtStat3Label">월급 대비</span></div>
-          </div>
-        </div>
-
-        <div class="actions">
-          <button type="button" class="btn btn--primary" id="wtSave">짤 저장</button>
-          <button type="button" class="btn btn--ghost" id="wtCopy">복사</button>
-        </div>
-      </div>
-
-      <a class="wt-link" id="wtToReceipt" href="./index.html">이걸 내 2026 영수증에 넣기 →</a>
-
-      <!-- 광고 자리: AdSense 승인 후 data-enabled="true" data-client="ca-pub-..." data-ad-slot="..." 를 채우면 표시됩니다. -->
-      <div class="ad-slot" data-placement="worktime-below" data-enabled="false" data-client="" data-ad-slot="" hidden aria-hidden="true">광고 영역</div>
-    </section>
   </main>
-
-  <footer class="site-footer">
-    <nav class="footer-links" aria-label="사이트 정보">
-      <a href="./about.html">소개</a><span>·</span><a href="./privacy.html">개인정보</a><span>·</span><a href="./terms.html">이용약관</a>
-    </nav>
-    <p class="footer-copy">© 2026 현실영수증</p>
-  </footer>
-
-  <script src="./assets/app.js"></script>
-  <script src="./assets/worktime.js"></script>
+  <script>
+    (function () {
+      var q = window.location.search || '';
+      var h = window.location.hash || '';
+      window.location.replace('./index.html' + q + h);
+    })();
+  </script>
 </body>
 </html>
