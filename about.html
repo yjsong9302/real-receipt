@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>사이트 소개 — 현실영수증</title>
-  <meta name="description" content="현실영수증은 돈과 시간을 솔직하게 계산하는 초간단 무료 도구 사이트입니다. 2026 인생 영수증 카드 생성기와 '이거 사려면 몇 시간 일해야 해?' 환산기를 소개합니다.">
-  <meta name="theme-color" content="#f7f1e3">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BE%3C/text%3E%3C/svg%3E">
+  <title>소개 — 현실영수증</title>
+  <meta name="description" content="현실영수증은 돈과 시간을 솔직하고 유쾌하게 정산하는 무료 웹 도구입니다. 2026 인생 영수증과 이거 사려면 몇 시간 버텨야 해? 계산기를 소개합니다.">
+  <meta name="theme-color" content="#F4F5F7">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111111'/%3E%3Cpath d='M31 20h38v60l-6.3-4.2L56.3 80 50 75.8 43.7 80 37.3 75.8 31 80V20z' fill='%23ffffff'/%3E%3Cpath d='M39 35h22M39 45h22M39 55h15' stroke='%23111111' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./assets/style.css">
   <!-- AdSense 승인 후 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX 를 본인 게시자 ID로 바꾸세요.
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
@@ -14,78 +14,66 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="wrap header-inner">
+    <div class="header-inner">
       <a class="brand" href="./index.html" aria-label="현실영수증 홈">
-        <span class="brand-mark" aria-hidden="true">🧾</span>
-        <span class="brand-text"><strong>현실영수증</strong><small>돈과 시간을 솔직하게 계산하는 초간단 도구</small></span>
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h14v19l-2.3-1.5L14.4 21.5 12 20l-2.4 1.5L7.3 20 5 21.5v-19Z" fill="#111111"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>현실영수증</span>
       </a>
-      <nav class="site-nav" aria-label="주요 메뉴">
-        <a href="./receipt.html">영수증</a>
-        <a href="./worktime.html">시간 환산기</a>
+      <nav class="tabs" aria-label="도구 선택">
+        <a href="./index.html">영수증</a>
+        <a href="./worktime.html">팩폭 계산기</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="tool-hero wrap">
-      <h1>🧾 현실영수증을 소개합니다</h1>
-      <p>돈과 시간을 솔직하게 계산하는 초간단 도구 — 설치도, 회원가입도, 귀찮음도 없이 딱 필요한 두 가지만 담았어요.</p>
-      <p class="breadcrumb"><a href="./index.html">홈</a> › 소개</p>
-    </section>
+  <main class="container">
+    <div class="page-hero">
+      <h1>현실영수증 소개</h1>
+      <p>돈과 시간을 솔직하고 유쾌하게 정산하는 초간단 도구 두 가지.</p>
+    </div>
 
-    <section class="section section--tight wrap">
-      <article class="prose">
-        <h2>현실영수증은 무엇인가요?</h2>
-        <p><strong>현실영수증</strong>은 일상 속 돈 이야기를 조금 더 솔직하고 유쾌하게 바라보기 위해 만든 무료 웹 도구 사이트예요. 거창한 재무 관리 앱 대신, 짧은 시간 안에 '내 소비의 현실'을 몸으로 느껴 볼 수 있는 두 가지 초간단 도구를 제공합니다.</p>
+    <article class="prose">
+      <h2>현실영수증은 무엇인가요?</h2>
+      <p><strong>현실영수증</strong>은 일상 속 돈 이야기를 조금 더 솔직하고 재미있게 바라보기 위해 만든 무료 웹 도구 사이트예요. 거창한 가계부 대신, 짧은 시간 안에 “내 소비의 현실”을 유쾌하게 마주해 볼 수 있도록 두 가지 도구를 담았습니다.</p>
 
-        <h2>두 가지 도구</h2>
-        <h3>1. 🧾 2026년 내 인생 영수증 카드 생성기</h3>
-        <p>한 해 동안의 소비와 순간들을 한 장의 감성 영수증으로 정산하는 도구예요. 닉네임, 제목, 테마(클래식 크림·블랙 다크·레트로 핑크), 항목(금액 또는 점수), 한마디 메모, 만족도 별점, 도장을 넣으면 실시간으로 영수증이 완성됩니다. 폭 1,080px 고화질 PNG로 저장하거나 카톡용 텍스트로 복사할 수 있어요. <a href="./receipt.html">영수증 만들기 →</a></p>
+      <h2>두 가지 도구</h2>
+      <h3>1. 2026 인생 영수증</h3>
+      <p>딱 한 장으로 올해 정산을 끝내는 도구예요. 탕진 · 직장 · 배달·커피 · 현생 카테고리를 누르거나 <strong>다시 뽑기</strong>를 누르면, 그럴듯한 항목과 금액·횟수·점수, 한마디, 도장까지 한 장의 영수증으로 바로 완성됩니다. <strong>내 거로 직접 수정하기</strong>를 열면 닉네임·제목·항목·한마디·도장을 내 이야기로 바꿀 수 있어요. 완성된 영수증은 1,080px PNG 이미지로 저장하거나 텍스트로 복사할 수 있습니다. <a href="./index.html">영수증 뽑으러 가기 →</a></p>
 
-        <h3>2. 💸 이거 사려면 몇 시간 일해야 해? 환산기</h3>
-        <p>사고 싶은 물건의 가격을 넣으면, 내 시급(또는 월 실수령액)으로 나눠 <strong>'회사에서 N일 N시간 N분 버텨야 해요'</strong>를 계산해 주는 도구예요. 국밥·아메리카노·최저시급 알바·월급 비율로 현실 체감 비교를 해 주고, 웃픈 한 줄 평과 9:16 짤 카드 PNG를 만들어 드려요. <a href="./worktime.html">환산해 보기 →</a></p>
+      <h3>2. 이거 사려면 몇 시간 버텨야 해?</h3>
+      <p>사고 싶은 물건의 가격과 내 월급(또는 시급)만 넣으면, 회사에서 얼마나 버텨야 그 물건을 살 수 있는지 <strong>“25시간 = 3일 1시간”</strong>처럼 바로 알려 주는 계산기예요. 국밥 · 커피 · 월급 대비 비율로 체감 비교를 해 주고, 상황에 맞는 한 줄 평과 1,080 × 1,350 짤 카드 PNG를 만들어 드립니다. <a href="./worktime.html">계산해 보기 →</a></p>
 
-        <h2>운영 원칙</h2>
-        <ul>
-          <li><strong>100% 브라우저에서만 계산:</strong> 서버도, 데이터베이스도, 회원가입도 없습니다. 입력과 이미지 생성은 전부 이용 중인 기기 안에서 이뤄져요.</li>
-          <li><strong>내 입력은 내 기기에만:</strong> 자동 저장은 브라우저의 <code>localStorage</code>에만 이뤄지며, 운영자를 포함한 누구에게도 전송되지 않습니다.</li>
-          <li><strong>무료 운영:</strong> 별도 결제 없이 누구나 사용할 수 있도록 사이트 광고(Google AdSense) 수익으로 운영합니다. 광고가 표시되는 경우에도 개인정보를 수집하지 않으며, 자세한 내용은 <a href="./privacy.html">개인정보처리방침</a>에 안내해요.</li>
-          <li><strong>재미와 참고용:</strong> 모든 계산 결과는 소비를 체감하고 공유하기 위한 참고값이에요. 실제 영수증 증빙, 세무·급여 정산의 효력이 없습니다.</li>
-        </ul>
+      <h2>운영 원칙</h2>
+      <ul>
+        <li><strong>100% 브라우저에서만 계산:</strong> 서버도, 데이터베이스도, 회원가입도 없습니다. 입력과 이미지 생성은 전부 이용 중인 기기 안에서 이뤄져요.</li>
+        <li><strong>내 입력은 내 기기에만:</strong> 자동 저장은 브라우저의 <code>localStorage</code>에만 이뤄지며, 운영자를 포함한 누구에게도 전송되지 않습니다.</li>
+        <li><strong>무료 운영:</strong> 별도 결제 없이 누구나 사용할 수 있도록 사이트 광고(Google AdSense) 수익으로 운영할 수 있습니다. 광고가 표시되는 경우에도 자체적인 개인정보 수집은 없으며, 자세한 내용은 <a href="./privacy.html">개인정보처리방침</a>에 안내해요.</li>
+        <li><strong>재미와 참고용:</strong> 모든 계산 결과는 소비를 체감하고 공유하기 위한 참고값이에요. 실제 영수증 증빙, 세무·급여 정산의 효력이 없습니다.</li>
+      </ul>
 
-        <h2>이런 분들께 추천해요</h2>
-        <ul>
-          <li>연말이 되면 "올해 내가 뭘 샀더라?" 궁금한 사람</li>
-          <li>장바구니에 물건을 담아 놓고 결제 버튼을 누르기 전에 한 번 더 고민하고 싶은 사람</li>
-          <li>인스타 스토리·카톡 프로필에 올릴 재미있는 연말 결산 카드가 필요한 사람</li>
-          <li>친구와 "이거 사면 밥 몇 그릇이지?" 같은 이야기를 해 보고 싶은 사람</li>
-        </ul>
+      <h2>이런 분들께 추천해요</h2>
+      <ul>
+        <li>연말이 되면 “올해 내가 뭘 샀더라?” 궁금한 사람</li>
+        <li>장바구니에 물건을 담아 놓고 결제 버튼을 누르기 전에 한 번 더 고민하고 싶은 사람</li>
+        <li>인스타 스토리·카톡에 올릴 재미있는 연말 결산 카드가 필요한 사람</li>
+        <li>친구와 “이거 사면 밥 몇 그릇이지?” 같은 이야기를 해 보고 싶은 사람</li>
+      </ul>
 
-        <h2>기술 정보</h2>
-        <p>이 사이트는 별도의 서버, 데이터베이스, 유료 API, 외부 폰트·CDN 없이 <strong>정적 HTML/CSS/JavaScript</strong>만으로 동작합니다. 이미지 생성도 HTML5 Canvas로 브라우저 안에서 직접 그리기 때문에, 한 번 페이지를 불러온 뒤에는 빠르고 안전하게 사용할 수 있어요.</p>
+      <h2>기술 정보</h2>
+      <p>이 사이트는 별도의 서버, 데이터베이스, 유료 API, 외부 폰트·CDN 없이 <strong>정적 HTML / CSS / JavaScript</strong>만으로 동작합니다. 이미지 생성도 HTML5 Canvas로 브라우저 안에서 직접 그리기 때문에, 한 번 페이지를 불러온 뒤에는 빠르고 안전하게 사용할 수 있어요.</p>
 
-        <h2>문의</h2>
-        <p>제안, 오류 제보, 광고·제휴 문의는 아래 이메일로 연락해 주세요. (운영 시 실제 연락처 이메일로 교체하세요.)</p>
-        <p>이메일: <code>[운영자 이메일을 입력하세요]</code></p>
-        <p class="update-date">최종 업데이트: 2026년 12월 23일</p>
-      </article>
-    </section>
+      <h2>문의</h2>
+      <p>제안, 오류 제보, 광고·제휴 문의는 아래 이메일로 연락해 주세요. (운영 시 실제 연락처 이메일로 교체하세요.)</p>
+      <p>이메일: <code>[운영자 이메일을 입력하세요]</code></p>
+      <p class="update-date">최종 업데이트: 2026년 12월 23일</p>
+    </article>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-brand">🧾 현실영수증 <span>돈과 시간을 솔직하게 계산하는 초간단 도구</span></div>
-      <nav class="footer-nav" aria-label="사이트 정보">
-        <a href="./about.html">소개</a>
-        <a href="./privacy.html">개인정보처리방침</a>
-        <a href="./terms.html">이용약관</a>
-        <a href="./receipt.html">인생 영수증</a>
-        <a href="./worktime.html">시간 환산기</a>
-      </nav>
-      <p class="footer-copy">© 2026 현실영수증. 모든 계산과 이미지 생성은 내 브라우저에서만 이뤄지며, 입력한 내용은 어떤 서버로도 전송되지 않습니다. 이 사이트는 재미와 참고용 도구이며 실제 영수증·급여 정산 효력이 없습니다.</p>
-    </div>
+    <nav class="footer-links" aria-label="사이트 정보">
+      <a href="./about.html">소개</a><span>·</span><a href="./privacy.html">개인정보</a><span>·</span><a href="./terms.html">이용약관</a>
+    </nav>
+    <p class="footer-copy">© 2026 현실영수증</p>
   </footer>
-
-  <script src="./assets/app.js"></script>
 </body>
 </html>

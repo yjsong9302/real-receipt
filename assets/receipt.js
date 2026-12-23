@@ -1,9 +1,7 @@
 /*!
- * 2026년 내 인생 영수증 카드 생성기 — 페이지 로직
- * - 폼 ↔ 모델 ↔ Canvas 미리보기 실시간 동기화
- * - localStorage 자동 저장 / 초기화
- * - 환산기(worktime.html)에서 넘어온 항목(pendingItem) 담기
- * - 고해상도 PNG 저장(1080px 폭), 결과 텍스트 복사
+ * 현실영수증 — 2026 인생 영수증 페이지 로직
+ * - 한 화면 즉시 플레이(큐레이션 세트 뽑기) · 직접 수정 · PNG 저장 · 텍스트 복사
+ * - 팩폭 계산기에서 넘어온 항목(pendingItem) 담기
  */
 (function () {
   'use strict';
@@ -12,394 +10,350 @@
   var STORE_KEY = 'receipt';
   var PENDING_KEY = 'pendingItem';
 
-  var state = null;
-  var els = {};
-  var frameId = null;
-  var storageWarned = false;
-
-  function el(id) {
-    return document.getElementById(id);
+  function $(sel) {
+    return document.querySelector(sel);
   }
 
-  /* ------------------------------ 초기화 ------------------------------ */
+  function $$(sel) {
+    return Array.prototype.slice.call(document.querySelectorAll(sel));
+  }
+
+  var state = null;
+  var activeCat = '탕진';
+
+  /* ------------------------------ 상태 ------------------------------ */
+
+  function normalizeState(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var items = Array.isArray(raw.items) ? raw.items : [];
+    var out = {
+      nickname: String(raw.nickname == null ? '' : raw.nickname).slice(0, 16) || FR.DEFAULT_NICK,
+      title: String(raw.title == null ? '' : raw.title).slice(0, 24) || FR.DEFAULT_TITLE,
+      stamp: String(raw.stamp == null ? '' : raw.stamp).slice(0, 12),
+      memo: String(raw.memo == null ? '' : raw.memo).slice(0, 60),
+      totalLabel: String(raw.totalLabel == null ? '' : raw.totalLabel).slice(0, 16) || '총 결제 금액',
+      items: [],
+      setId: String(raw.setId || ''),
+      cat: FR.CATS.indexOf(raw.cat) >= 0 ? raw.cat : ''
+    };
+
+    items.slice(0, FR.MAX_ITEMS).forEach(function (it) {
+      if (!it || typeof it !== 'object') return;
+      var unit = it.unit;
+      if (FR.UNITS.indexOf(unit) < 0) unit = it.type === 'score' ? '점' : '원';
+      out.items.push({
+        label: String(it.label == null ? '' : it.label).slice(0, 26),
+        value: Math.max(0, Math.min(999999999, Number(it.value) || 0)),
+        unit: unit
+      });
+    });
+
+    if (!out.items.length) {
+      out.items = FR.cloneItems(FR.SETS[0].items);
+    }
+    return out;
+  }
+
+  function save() {
+    FR.storage.set(STORE_KEY, state);
+  }
+
+  function commit() {
+    save();
+    renderPreview();
+  }
+
+  /* ------------------------------ 미리보기 ------------------------------ */
+
+  function renderPreview() {
+    $('#rTitle').textContent = state.title || FR.DEFAULT_TITLE;
+    $('#rNick').textContent = state.nickname || FR.DEFAULT_NICK;
+    $('#rDate').textContent = FR.RECEIPT_DATE;
+
+    $('#rItems').innerHTML = state.items
+      .map(function (it) {
+        return (
+          '<li class="r-item"><span class="r-item__label">' +
+          FR.escapeHtml(it.label || '(항목)') +
+          '</span><span class="r-item__val">' +
+          FR.escapeHtml(FR.formatValue(it)) +
+          '</span></li>'
+        );
+      })
+      .join('');
+
+    var hasWon = FR.hasWon(state);
+    $('#rTotalRow').hidden = !hasWon;
+    if (hasWon) {
+      $('#rTotalLabel').textContent = state.totalLabel || '총 결제 금액';
+      $('#rTotal').textContent = FR.won(FR.totalWon(state));
+    }
+
+    $('#rMemo').textContent = state.memo || '';
+
+    var stampEl = $('#rStamp');
+    if (state.stamp) {
+      stampEl.textContent = state.stamp;
+      stampEl.hidden = false;
+    } else {
+      stampEl.hidden = true;
+    }
+    $('#rBottom').classList.toggle('no-stamp', !state.stamp);
+  }
+
+  function renderChips() {
+    $$('#catChips .chip[data-cat]').forEach(function (btn) {
+      var on = btn.getAttribute('data-cat') === activeCat;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  /* ------------------------------ 직접 수정 폼 ------------------------------ */
+
+  function unitOptions(selected) {
+    return FR.UNITS.map(function (u) {
+      return (
+        '<option value="' + FR.escapeHtml(u) + '"' + (u === selected ? ' selected' : '') + '>' + FR.escapeHtml(u) + '</option>'
+      );
+    }).join('');
+  }
+
+  function renderEditItems() {
+    var wrap = $('#eItems');
+    wrap.innerHTML = state.items
+      .map(function (it, idx) {
+        return (
+          '<div class="edit-item" data-idx="' + idx + '">' +
+          '<input class="edit-item__label" type="text" data-field="label" maxlength="26" aria-label="항목 이름" placeholder="항목 이름" value="' + FR.escapeHtml(it.label) + '">' +
+          '<input class="edit-item__value" type="text" inputmode="numeric" data-field="value" aria-label="값" placeholder="0" value="' + FR.escapeHtml(it.value ? FR.num(it.value) : '') + '">' +
+          '<select class="edit-item__unit" data-field="unit" aria-label="단위">' + unitOptions(it.unit) + '</select>' +
+          '<button type="button" class="edit-item__del" data-del aria-label="항목 삭제">×</button>' +
+          '</div>'
+        );
+      })
+      .join('');
+  }
+
+  function fillForm() {
+    $('#eNick').value = state.nickname || '';
+    $('#eTitle').value = state.title || '';
+    $('#eMemo').value = state.memo || '';
+    $('#eStamp').value = state.stamp || '';
+    renderEditItems();
+  }
+
+  /* ------------------------------ 세트 적용 ------------------------------ */
+
+  function applySet(set, catForActive) {
+    state = FR.stateFromSet(set, state);
+    if (catForActive) activeCat = catForActive;
+    save();
+    renderPreview();
+    renderChips();
+    fillForm();
+  }
+
+  function roll() {
+    var cat = activeCat || '전체';
+    var set = FR.pickSet(cat, state.setId);
+    applySet(set, activeCat);
+  }
+
+  /* ------------------------------ 계산기에서 넘어온 항목 ------------------------------ */
+
+  function consumePending() {
+    var pending = FR.storage.get(PENDING_KEY, null);
+    if (!pending || typeof pending !== 'object') return '';
+    FR.storage.remove(PENDING_KEY);
+    var value = Math.max(0, Math.min(999999999, Number(pending.value) || 0));
+    if (!value) return '';
+    var label = String(pending.label == null ? '' : pending.label).trim().slice(0, 26) || '환산기에서 담은 지출';
+    var unit = FR.UNITS.indexOf(pending.unit) >= 0 ? pending.unit : '원';
+    state.items.unshift({ label: label, value: value, unit: unit });
+    if (state.items.length > FR.MAX_ITEMS) state.items.length = FR.MAX_ITEMS;
+    state.totalLabel = '총 결제 금액';
+    save();
+    return label + ' ' + FR.formatValue({ value: value, unit: unit });
+  }
+
+  /* ------------------------------ 초기화 & 이벤트 ------------------------------ */
 
   function init() {
-    els.canvas = el('receiptCanvas');
-    els.nickname = el('nickname');
-    els.title = el('receiptTitle');
-    els.memo = el('memo');
-    els.stamp = el('stamp');
-    els.itemList = el('itemList');
-    els.addItem = el('addItemBtn');
-    els.resetBtn = el('resetBtn');
-    els.ratingRow = el('ratingRow');
-    els.ratingValue = el('ratingValue');
-    els.itemCount = el('itemCount');
-    els.themeRow = el('themeRow');
-
-    state = FR.normalizeReceipt(FR.load(STORE_KEY, null));
-    var importedLabel = importPending();
-    syncFormFromState();
-    bind();
-    drawPreview();
-
-    if (importedLabel) {
-      saveState();
-      window.setTimeout(function () {
-        FR.toast('🧾 환산기에서 ‘' + importedLabel + '’ 항목을 영수증에 담았어요!');
-      }, 450);
-    }
-  }
-
-  /* --------------------------- 환산기 → 영수증 --------------------------- */
-
-  function importPending() {
-    var pending = FR.load(PENDING_KEY, null);
-    if (!pending || typeof pending !== 'object') return null;
-
-    var value = Number(pending.value);
-    if (!isFinite(value) || value <= 0) {
-      FR.remove(PENDING_KEY);
-      return null;
+    var saved = normalizeState(FR.storage.get(STORE_KEY, null));
+    if (saved) {
+      state = saved;
+      activeCat = state.cat || '전체';
+    } else {
+      var first = FR.SETS[0];
+      state = FR.stateFromSet(first, null);
+      activeCat = first.cat;
     }
 
-    var label = String(pending.label == null ? '' : pending.label).trim().slice(0, 30) || '환산기에서 담은 지출';
+    var addedText = consumePending();
 
-    if (state.items.length >= FR.MAX_RECEIPT_ITEMS) {
-      FR.remove(PENDING_KEY);
-      FR.toast('항목이 이미 ' + FR.MAX_RECEIPT_ITEMS + '개라 담지 못했어요. 하나 지우고 다시 시도해 주세요.');
-      return null;
-    }
+    renderPreview();
+    renderChips();
+    fillForm();
 
-    state.items.push({
-      id: FR.uid('item'),
-      label: label,
-      type: 'won',
-      value: Math.min(999999999999, Math.round(value))
-    });
-    FR.remove(PENDING_KEY);
-    return label;
-  }
-
-  /* ------------------------------ 폼 동기화 ------------------------------ */
-
-  function syncFormFromState() {
-    els.nickname.value = state.nickname;
-    els.title.value = state.title;
-    els.memo.value = state.memo;
-    els.stamp.value = state.stamp;
-    syncThemeUI();
-    syncRatingUI();
-    renderItemList();
-  }
-
-  function syncThemeUI() {
-    FR.$$('.theme-swatch').forEach(function (btn) {
-      btn.setAttribute('aria-pressed', btn.getAttribute('data-theme') === state.theme ? 'true' : 'false');
-    });
-  }
-
-  function syncRatingUI() {
-    var stars = FR.$$('.star', els.ratingRow);
-    stars.forEach(function (btn) {
-      var v = Number(btn.getAttribute('data-value'));
-      var on = v <= state.rating;
-      btn.classList.toggle('is-on', on);
-      btn.textContent = on ? '★' : '☆';
-      btn.setAttribute('aria-checked', v === state.rating ? 'true' : 'false');
-    });
-    if (els.ratingValue) els.ratingValue.textContent = state.rating + ' / 5';
-  }
-
-  function updateItemCount() {
-    if (els.itemCount) els.itemCount.textContent = state.items.length + ' / ' + FR.MAX_RECEIPT_ITEMS;
-    if (els.addItem) els.addItem.disabled = state.items.length >= FR.MAX_RECEIPT_ITEMS;
-  }
-
-  function renderItemList() {
-    els.itemList.innerHTML = '';
-    for (var i = 0; i < state.items.length; i++) {
-      createItemRow(state.items[i]);
-    }
-    updateItemCount();
-  }
-
-  function createItemRow(item) {
-    var row = document.createElement('div');
-    row.className = 'item-row';
-    row.setAttribute('data-id', item.id);
-
-    var labelInput = document.createElement('input');
-    labelInput.type = 'text';
-    labelInput.className = 'item-label';
-    labelInput.maxLength = 30;
-    labelInput.placeholder = '항목 이름 (예: 올해 제일 잘 산 것)';
-    labelInput.setAttribute('aria-label', '항목 이름');
-    labelInput.value = item.label;
-
-    var delBtn = document.createElement('button');
-    delBtn.type = 'button';
-    delBtn.className = 'item-del';
-    delBtn.setAttribute('aria-label', '이 항목 삭제');
-    delBtn.title = '삭제';
-    delBtn.textContent = '✕';
-
-    var bottom = document.createElement('div');
-    bottom.className = 'item-bottom';
-
-    var typeBtn = document.createElement('button');
-    typeBtn.type = 'button';
-    typeBtn.className = 'item-type';
-
-    var valueWrap = document.createElement('div');
-    valueWrap.className = 'item-value-wrap';
-
-    var valueInput = document.createElement('input');
-    valueInput.type = 'text';
-    valueInput.className = 'item-value';
-    valueInput.setAttribute('inputmode', 'numeric');
-    valueInput.setAttribute('autocomplete', 'off');
-    valueInput.placeholder = '0';
-
-    var unit = document.createElement('span');
-    unit.className = 'item-unit';
-
-    valueWrap.appendChild(valueInput);
-    valueWrap.appendChild(unit);
-    bottom.appendChild(typeBtn);
-    bottom.appendChild(valueWrap);
-
-    row.appendChild(labelInput);
-    row.appendChild(delBtn);
-    row.appendChild(bottom);
-    els.itemList.appendChild(row);
-
-    function refreshTypeUi() {
-      var isScore = item.type === 'score';
-      typeBtn.setAttribute('data-type', isScore ? 'score' : 'won');
-      typeBtn.textContent = isScore ? '⭐ 점수' : '💰 금액';
-      typeBtn.setAttribute(
-        'aria-label',
-        isScore ? '점수 입력 중 · 누르면 금액으로 바뀌어요' : '금액 입력 중 · 누르면 점수로 바뀌어요'
-      );
-      unit.textContent = isScore ? '점' : '원';
-      valueInput.setAttribute('aria-label', isScore ? '점수 (0~100)' : '금액 (원)');
-      valueInput.maxLength = isScore ? 3 : 16;
-    }
-
-    labelInput.addEventListener('input', function () {
-      item.label = labelInput.value.slice(0, 30);
-      onModelChange();
-    });
-
-    valueInput.addEventListener('input', function () {
-      var digits = FR.parseDigits(valueInput.value);
-      if (item.type === 'score') {
-        digits = digits.slice(0, 3);
-        if (digits === '') {
-          item.value = 0;
-          valueInput.value = '';
-        } else {
-          var sVal = Math.min(100, parseInt(digits, 10) || 0);
-          item.value = sVal;
-          valueInput.value = FR.num(sVal);
-        }
-      } else {
-        digits = digits.slice(0, 12);
-        if (digits === '') {
-          item.value = 0;
-          valueInput.value = '';
-        } else {
-          var wVal = parseInt(digits, 10) || 0;
-          item.value = Math.min(999999999999, wVal);
-          valueInput.value = FR.num(item.value);
-        }
-      }
-      onModelChange();
-    });
-
-    typeBtn.addEventListener('click', function () {
-      item.type = item.type === 'score' ? 'won' : 'score';
-      if (item.type === 'score' && item.value > 100) item.value = 100;
-      refreshTypeUi();
-      valueInput.value = FR.num(item.value || 0);
-      onModelChange();
-    });
-
-    delBtn.addEventListener('click', function () {
-      if (state.items.length <= 1) {
-        FR.toast('항목은 최소 1개는 남겨 주세요');
+    /* 카테고리 · 다시 뽑기 */
+    $('#catChips').addEventListener('click', function (ev) {
+      var btn = ev.target.closest('button');
+      if (!btn) return;
+      if (btn.id === 'rollBtn') {
+        roll();
         return;
       }
-      state.items = state.items.filter(function (x) {
-        return x.id !== item.id;
-      });
-      if (row.parentNode) row.parentNode.removeChild(row);
-      updateItemCount();
-      onModelChange();
+      var cat = btn.getAttribute('data-cat');
+      if (!cat) return;
+      activeCat = cat;
+      applySet(FR.pickSet(cat, state.setId), cat);
     });
 
-    refreshTypeUi();
-    valueInput.value = item.value ? FR.num(item.value) : '';
-  }
-
-  /* ------------------------------ 이벤트 ------------------------------ */
-
-  function bind() {
-    els.nickname.addEventListener('input', function () {
-      state.nickname = els.nickname.value.slice(0, 16);
-      onModelChange();
+    /* 기본 정보 입력 */
+    $('#eNick').addEventListener('input', function () {
+      state.nickname = this.value.slice(0, 16);
+      commit();
+    });
+    $('#eTitle').addEventListener('input', function () {
+      state.title = this.value.slice(0, 24);
+      commit();
+    });
+    $('#eMemo').addEventListener('input', function () {
+      state.memo = this.value.slice(0, 60);
+      commit();
+    });
+    $('#eStamp').addEventListener('input', function () {
+      state.stamp = this.value.slice(0, 12);
+      commit();
     });
 
-    els.title.addEventListener('input', function () {
-      state.title = els.title.value.slice(0, 30);
-      onModelChange();
-    });
+    /* 항목 편집 */
+    var itemsEl = $('#eItems');
 
-    els.memo.addEventListener('input', function () {
-      state.memo = els.memo.value.slice(0, 90);
-      onModelChange();
-    });
-
-    els.stamp.addEventListener('input', function () {
-      state.stamp = els.stamp.value.slice(0, 22);
-      onModelChange();
-    });
-
-    els.themeRow.addEventListener('click', function (ev) {
-      var btn = ev.target.closest ? ev.target.closest('.theme-swatch') : null;
-      if (!btn) return;
-      var theme = btn.getAttribute('data-theme');
-      if (!FR.THEMES[theme]) return;
-      state.theme = theme;
-      syncThemeUI();
-      onModelChange();
-    });
-
-    els.ratingRow.addEventListener('click', function (ev) {
-      var btn = ev.target.closest ? ev.target.closest('.star') : null;
-      if (!btn) return;
-      var v = Number(btn.getAttribute('data-value')) || 1;
-      state.rating = FR.clamp(v, 1, 5);
-      syncRatingUI();
-      onModelChange();
-    });
-
-    els.addItem.addEventListener('click', addItem);
-
-    if (els.resetBtn) {
-      els.resetBtn.addEventListener('click', resetAll);
+    function onItemEdit(ev) {
+      var t = ev.target;
+      var row = t.closest && t.closest('.edit-item');
+      if (!row) return;
+      var idx = Number(row.getAttribute('data-idx'));
+      var item = state.items[idx];
+      if (!item) return;
+      var field = t.getAttribute('data-field');
+      if (field === 'label') {
+        item.label = t.value.slice(0, 26);
+      } else if (field === 'value') {
+        item.value = Math.max(0, Math.min(999999999, Number(FR.parseDigits(t.value)) || 0));
+      } else if (field === 'unit') {
+        item.unit = FR.UNITS.indexOf(t.value) >= 0 ? t.value : '원';
+      }
+      commit();
     }
 
-    FR.$$('[data-action="save-png"]').forEach(function (btn) {
-      btn.addEventListener('click', savePng);
-    });
-    FR.$$('[data-action="copy-text"]').forEach(function (btn) {
-      btn.addEventListener('click', copyText);
-    });
+    itemsEl.addEventListener('input', onItemEdit);
+    itemsEl.addEventListener('change', onItemEdit);
 
-    /* 뒤로 가기 캐시(bfcache)로 돌아왔을 때도 환산기 항목을 확인 */
-    window.addEventListener('pageshow', function (ev) {
-      if (ev.persisted) {
-        var label = importPending();
-        if (label) {
-          renderItemList();
-          saveState();
-          drawPreview();
-          FR.toast('🧾 환산기에서 ‘' + label + '’ 항목을 영수증에 담았어요!');
+    itemsEl.addEventListener('focusin', function (ev) {
+      var t = ev.target;
+      if (t.matches && t.matches('input[data-field="value"]')) {
+        var row = t.closest('.edit-item');
+        var idx = Number(row.getAttribute('data-idx'));
+        if (state.items[idx]) {
+          t.value = state.items[idx].value ? String(state.items[idx].value) : '';
+          if (t.select) t.select();
         }
       }
     });
 
-    /* localStorage가 다른 탭에서 바뀐 경우는 무시(현재 탭 입력 우선) */
-  }
-
-  function addItem() {
-    if (state.items.length >= FR.MAX_RECEIPT_ITEMS) {
-      FR.toast('항목은 최대 ' + FR.MAX_RECEIPT_ITEMS + '개까지 넣을 수 있어요');
-      return;
-    }
-    var item = { id: FR.uid('item'), label: '', type: 'won', value: 0 };
-    state.items.push(item);
-    createItemRow(item);
-    updateItemCount();
-    var rows = els.itemList.querySelectorAll('.item-row');
-    var lastRow = rows[rows.length - 1];
-    if (lastRow) {
-      var input = lastRow.querySelector('.item-label');
-      if (input) input.focus();
-    }
-    onModelChange();
-  }
-
-  /* ------------------------------ 렌더링 ------------------------------ */
-
-  function onModelChange() {
-    saveState();
-    scheduleRender();
-  }
-
-  function saveState() {
-    var ok = FR.save(STORE_KEY, state);
-    if (!ok && !storageWarned) {
-      storageWarned = true;
-      FR.toast('브라우저 저장이 막혀 있어요. 새로고침하면 입력 내용이 사라질 수 있어요.');
-    }
-  }
-
-  function scheduleRender() {
-    if (frameId) cancelAnimationFrame(frameId);
-    frameId = requestAnimationFrame(function () {
-      frameId = null;
-      drawPreview();
-    });
-  }
-
-  function drawPreview() {
-    var dpr = window.devicePixelRatio || 1;
-    var scale = Math.min(3, Math.max(2, dpr));
-    try {
-      FR.renderReceipt(els.canvas, state, { scale: scale });
-    } catch (e) {
-      /* 캔버스를 지원하지 않는 아주 오래된 브라우저는 조용히 무시 */
-    }
-  }
-
-  /* ------------------------------ 액션 ------------------------------ */
-
-  function savePng() {
-    var off = document.createElement('canvas');
-    FR.renderReceipt(off, state, { scale: 2.5 }); /* 432 × 2.5 = 1080px 폭 */
-    var safe = String(state.nickname || '')
-      .replace(/[^0-9A-Za-z가-힣_-]/g, '')
-      .slice(0, 12) || '나';
-    FR.downloadCanvas(off, '현실영수증_2026_' + safe + '.png', function (ok) {
-      if (ok) {
-        FR.toast('🖼️ 영수증 PNG를 저장했어요! 다운로드 폴더를 확인해 보세요.');
-      } else {
-        FR.toast('저장에 실패했어요. 미리보기를 길게 눌러 이미지를 저장해 보세요.');
+    itemsEl.addEventListener('focusout', function (ev) {
+      var t = ev.target;
+      if (t.matches && t.matches('input[data-field="value"]')) {
+        var row = t.closest('.edit-item');
+        var idx = Number(row.getAttribute('data-idx'));
+        if (state.items[idx]) {
+          t.value = state.items[idx].value ? FR.num(state.items[idx].value) : '';
+        }
       }
     });
-  }
 
-  function copyText() {
-    FR.copy(FR.buildReceiptText(state)).then(function (ok) {
-      FR.toast(
-        ok
-          ? '📋 영수증 텍스트를 복사했어요! 카톡에 붙여넣어 보세요.'
-          : '복사하지 못했어요. 브라우저 메뉴의 복사 기능을 이용해 주세요.'
-      );
+    itemsEl.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('[data-del]');
+      if (!btn) return;
+      var row = btn.closest('.edit-item');
+      var idx = Number(row.getAttribute('data-idx'));
+      if (state.items.length <= 1) {
+        FR.toast('항목은 하나 이상 남겨 주세요');
+        return;
+      }
+      state.items.splice(idx, 1);
+      commit();
+      renderEditItems();
     });
-  }
 
-  function resetAll() {
-    var ok = window.confirm('입력한 내용을 모두 지우고 기본 영수증으로 되돌릴까요?');
-    if (!ok) return;
-    state = FR.defaultReceipt();
-    FR.save(STORE_KEY, state);
-    syncFormFromState();
-    drawPreview();
-    FR.toast('🔄 기본 영수증으로 되돌렸어요');
+    $('#addItemBtn').addEventListener('click', function () {
+      if (state.items.length >= FR.MAX_ITEMS) {
+        FR.toast('항목은 최대 ' + FR.MAX_ITEMS + '개까지 넣을 수 있어요');
+        return;
+      }
+      state.items.push({ label: '', value: 0, unit: '원' });
+      commit();
+      renderEditItems();
+      var labels = itemsEl.querySelectorAll('.edit-item__label');
+      if (labels.length) labels[labels.length - 1].focus();
+    });
+
+    $('#resetBtn').addEventListener('click', function () {
+      FR.storage.remove(STORE_KEY);
+      var first = FR.SETS[0];
+      state = FR.stateFromSet(first, null);
+      activeCat = first.cat;
+      save();
+      renderPreview();
+      renderChips();
+      fillForm();
+      FR.toast('처음 상태로 되돌렸어요');
+    });
+
+    /* 수정 패널 열기/닫기 */
+    var panel = $('#editPanel');
+    var toggle = $('#editToggle');
+    function setPanelOpen(open) {
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.textContent = open ? '수정 접기' : '내 거로 직접 수정하기';
+    }
+    toggle.addEventListener('click', function () {
+      var willOpen = panel.hidden;
+      setPanelOpen(willOpen);
+      if (willOpen) {
+        fillForm();
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+    $('#doneBtn').addEventListener('click', function () {
+      setPanelOpen(false);
+    });
+
+    /* 이미지 저장 */
+    $('#saveBtn').addEventListener('click', function () {
+      try {
+        var canvas = FR.renderReceiptCanvas(state);
+        FR.downloadCanvas(canvas, '현실영수증_2026.png');
+        FR.toast('이미지로 저장했어요');
+      } catch (e) {
+        FR.toast('이미지를 만들지 못했어요. 다시 시도해 주세요');
+      }
+    });
+
+    /* 텍스트 복사 */
+    $('#copyBtn').addEventListener('click', function () {
+      FR.copyText(FR.receiptText(state)).then(function (ok) {
+        FR.toast(ok ? '텍스트를 복사했어요' : '복사가 안 되면 길게 눌러 복사해 주세요');
+      });
+    });
+
+    if (addedText) {
+      FR.toast('영수증에 담았어요 · ' + addedText);
+    }
   }
 
   if (document.readyState === 'loading') {
